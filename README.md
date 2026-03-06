@@ -14,7 +14,9 @@ This is a demo application — **do not enter real personal data**. No real serv
 
 ## About
 
-DABubble is a Slack-inspired chat application featuring real-time messaging with channels, direct messages, and threaded conversations. Built as a group project during the Developer Akademie frontend curriculum, it demonstrates modern Angular architecture with Firebase as a real-time backend.
+DABubble is a Slack-inspired chat application featuring real-time messaging with channels, direct messages, and threaded conversations. It was originally built as a **group project** during the Developer Akademie frontend curriculum. This repository is my personal version with updated legal pages, code improvements, and additional refinements.
+
+The original team repository can be found here: [SimonHeistermann/DA-Bubble](https://github.com/SimonHeistermann/DA-Bubble)
 
 ## Tech Stack
 
@@ -52,6 +54,16 @@ git clone <repository-url>
 cd own-version
 npm install
 ```
+
+### Firebase Configuration
+
+Copy the example config and add your Firebase credentials:
+
+```bash
+cp src/app/core/constants/firebase.config.example.ts src/app/core/constants/firebase.config.ts
+```
+
+Then edit `firebase.config.ts` with your Firebase project details. This file is gitignored and will not be committed.
 
 ### Running
 
