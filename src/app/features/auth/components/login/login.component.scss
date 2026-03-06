@@ -1,0 +1,452 @@
+@use './../../../../../styles.scss' as *;
+
+.auth__container {
+    @include displayFlex();
+    background-color: white;
+    padding: 36px 48px;
+    border-radius: 30px;
+}
+
+.auth__form__container {
+    width: 100%;
+    @include displayFlex($g: 24px);
+    flex-direction: column;
+}
+
+.auth__form__header {
+    @include displayFlex($ai: center, $jc: center, $g: 24px);
+    flex-direction: column;
+    text-align: center;
+}
+
+h1 {
+    @include fontNunito($fs: 46px, $fw: 700);
+    text-align: center;
+    color: var(--purple-1);
+}
+
+p {
+    @include fontNunito();
+    text-align: center;
+    color: var(--black);
+    overflow: hidden;
+}
+
+.auth__form__content {
+    width: 100%;
+}
+
+.auth__form {
+    width: 100%;
+    @include displayFlex($g: 7px);
+    flex-direction: column;
+}
+
+.honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.form__fields {
+    width: 100%;
+    @include displayFlex($g: 7px);
+    flex-direction: column;
+}
+
+.form__field {
+    width: 100%;
+}
+
+  
+.form__group {
+    position: relative;
+    transition: all 0.3s ease;
+    height: 87px;
+  
+    .input__wrapper {
+        width: 100%;
+        height: 60px;
+        padding: 18px 32px;
+        border-radius: 100px;
+        font-size: 1rem;
+        transition: all 0.2s ease;
+        background-color: var(--bg-color);
+        color: #1f2937;
+        @include displayFlex($g: 30px);
+        border: 1px solid transparent;
+
+        label {
+            @include displayFlex();
+            cursor: pointer;
+        }
+  
+        .input__icon {
+            width: 24px;
+            height: 24px;
+            user-select: none;
+            z-index: 2;
+            filter: opacity(0.6);
+        }
+
+        &:hover {
+            cursor: pointer;
+            border: 1px solid var(--grey);
+        }
+
+        &:focus-within {
+            border: 1px solid var(--purple-3);
+        }
+
+        &:focus-within .input__icon {
+            filter: opacity(1);
+        }
+
+        &:focus-within .form__input::placeholder {
+            color: transparent;
+        }
+    }
+
+    .form__input {
+        width: 100%;
+        height: 24px;
+        @include fontNunito($fs: 18px, $fw: 500);
+        transition: all 0.2s ease;
+        background: transparent;
+        border: unset;
+        color: black;
+  
+        &::placeholder {
+            color: var(--grey);
+        }
+  
+        &:focus {
+            outline: none;
+            border: none;
+        }
+  
+        &:disabled {
+            color: #9ca3af;
+            cursor: not-allowed;
+        }
+    }
+  
+    .error {
+        margin-top: 0.5rem;
+      
+        small {
+            color: var(--pink);
+            @include fontNunito($fs: 14px, $fw: 400, $lh: 100%);
+            display: block;
+        }
+    }
+  
+    &.has__content {
+        .input-icon {
+            filter: opacity(1);
+        }
+    }
+  
+    &.error__state { 
+        .input__wrapper {
+            animation: shake 0.3s ease;
+        }
+    }  
+}
+
+.form__bottom {
+    width: 100%;
+    @include displayFlex($g: 24px);
+    flex-direction: column;
+}
+
+.link {
+    color: var(--purple-2);
+    @include fontFigtree($fw: 400);
+    @include displayFlex();
+    text-decoration: none;
+    cursor: pointer;
+    padding: 5px 15px;
+    border-radius: 30px;
+    height: 32px;
+    transition: 
+        color 0.2s ease,
+        background-color 0.2s ease,
+        font-weight 0.2s ease;
+
+    &:hover {
+        color: var(--purple-1);
+        background-color: var(--bg-color);
+        @include fontFigtree($fw: 500);
+        height: 32px;
+    }
+}
+
+.divider {
+    width: 100%;
+    position: relative;
+    text-align: center;
+
+    span {
+        @include fontNunito($fs: 18px, $fw: 400);
+        color: black;
+        position: relative;
+        z-index: 1;
+        background-color: white;
+        padding: 5px 15px;
+    }
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background-color: var(--light-purple);
+        z-index: 0;
+    }
+}
+
+.btn__google {
+    width: 100%;
+    padding: 11px 32px;
+    background-color: var(--bg-color);
+    @include displayFlex($g: 20px);
+    height: 60px;
+    border: 1px solid transparent;
+    border-radius: 100px;
+    @include fontNunito($fs: 18px, $fw: 400);
+    color: var(--purple-1);
+    overflow: hidden;
+    transition: 
+        color 0.2s ease,
+        border 0.2s ease,
+        transform 0.2s ease,
+        font-weight 0.2s ease;
+
+    .btn__icon {
+        width: 38px;
+        height: 38px;
+        background-image: url('/images/icons/google_icon.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        user-select: none;
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none !important;
+    }
+
+    &:not(:disabled):hover {
+        @include fontNunito($fw: 700);
+        height: 60px;
+        border: 1px solid var(--purple-1);
+        transform: translateY(-1px);
+    }
+
+    &:not(:disabled):active {
+        @include fontNunito($fw: 500);
+        height: 60px;
+        border: 1px solid var(--grey);
+        transform: translateY(0);
+    }
+}
+
+.btn {
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    .loading__spinner {
+        width: 16px;
+        height: 16px;
+        border: 2px solid transparent;
+        border-top: 2px solid currentColor;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-left: 0.5rem;
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+}
+
+.btn__box {
+    @include displayFlex($g: 30px);
+    width: 100%;
+}
+
+.btn__primary {
+    padding: 12px 25px;
+    height: 49px;
+    @include displayFlex();
+    @include fontNunito($fs: 18px, $fw: 700);
+    color: white;
+    background-color: var(--purple-1);
+    border-radius: 25px;
+    transition: 
+        background-color 0.2s ease,
+        transform 0.2s ease;
+
+    &:not(:disabled):hover {
+        height: 49px;
+        background-color: var(--purple-2);
+        transform: translateY(-1px);
+    }
+
+    &:not(:disabled):active {
+        height: 49px;
+        background-color: var(--purple-1);
+        transform: translateY(0);
+    }
+
+    &:disabled {
+        height: 49px;
+        background-color: var(--grey);
+        cursor: not-allowed;
+        transform: none !important;
+    }
+}
+
+.btn__secondary {
+    padding: 12px 25px;
+    height: 49px;
+    @include displayFlex();
+    @include fontNunito($fs: 18px, $fw: 700);
+    color: var(--purple-1);
+    background-color: white;
+    border: 1px solid var(--purple-2);
+    border-radius: 25px;
+    transition: 
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+
+    &:not(:disabled):hover {
+        height: 49px;
+        background-color: var(--purple-3);
+        border: 1px solid var(--purple-3);
+        color: white;
+        transform: translateY(-1px);
+    }
+
+    &:not(:disabled):active {
+        height: 49px;
+        background-color: var(--purple-1);
+        border: 1px solid var(--purple-1);
+        color: white;
+        transform: translateY(0);
+    }
+
+    &:disabled {
+        height: 49px;
+        background-color: white;
+        color: var(--dark-grey);
+        border: 1px solid var(--grey);
+        cursor: not-allowed;
+        transform: none !important;
+    }
+}
+
+.visually__hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+  
+form.submitting {
+    pointer-events: none;
+    opacity: 0.8;
+}
+  
+.input__wrapper {
+    position: relative;
+}
+  
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(-5px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+}
+
+@media screen and (max-width: 430px) {
+    .auth__container {
+        @include displayFlex();
+        background-color: white;
+        padding: 36px 16px;
+        border-radius: 30px;
+    }
+
+    .auth__form__header {
+        gap: 15px !important;
+    }
+
+    .auth__form__container {
+        gap: 16px !important;
+    }
+
+    h1 {
+        @include fontNunito($fs: 32px, $fw: 700);
+    }
+
+    p {
+        @include fontNunito($fs: 17px, $fw: 400);
+    }
+
+    .form__group {
+        height: 77px;
+
+        .input__wrapper {
+            height: 50px;
+            padding: 12px 32px;
+            @include fontNunito($fs: 18px, $fw: 500);
+        }
+    }
+
+    .link {
+        @include fontFigtree($fw: 400, $fs: 17px);
+    }
+
+    .divider {
+        span {
+            @include fontNunito($fs: 17px, $fw: 400);
+        }
+    }
+
+    .btn__google {
+        height: 50px;
+
+        &:not(:disabled):hover {
+            height: 50px;
+        }
+    
+        &:not(:disabled):active {
+            height: 50px;
+        }
+    }
+}
